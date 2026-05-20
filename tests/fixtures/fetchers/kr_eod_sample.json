@@ -1,0 +1,38 @@
+{
+  "_comment": "Recorded canonical KR EOD payload for FixtureSource (offline / keyless mode). Shape: {rows: [...], raw_blobs: [...]}.",
+  "rows": [
+    {
+      "date": "2026-05-19",
+      "ticker": "005930",
+      "name": "Samsung Electronics",
+      "market": "kospi",
+      "open": 71000,
+      "high": 72000,
+      "low": 70500,
+      "close": 71500,
+      "volume": 12000000,
+      "value": 858000000000,
+      "market_cap": 426000000000000,
+      "shares_outstanding": 5969782550,
+      "source_name": "fixture-krx",
+      "fetched_at": "2026-05-20T00:00:00+00:00"
+    },
+    {
+      "date": "2026-05-19",
+      "ticker": "000660",
+      "name": "SK hynix",
+      "market": "kospi",
+      "open": 198000,
+      "high": 201500,
+      "low": 197000,
+      "close": 200000,
+      "volume": 3400000,
+      "value": 680000000000,
+      "market_cap": 145000000000000,
+      "shares_outstanding": 728002365,
+      "source_name": "fixture-krx",
+      "fetched_at": "2026-05-20T00:00:00+00:00"
+    }
+  ],
+  "raw_blobs": []
+}

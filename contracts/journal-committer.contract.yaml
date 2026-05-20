@@ -1,0 +1,7 @@
+task_id: journal-committer
+br: 1
+verifications:
+  v0:
+    lint:
+    - kind: jsonl
+      path_glob: .workflow/journal/*.jsonl

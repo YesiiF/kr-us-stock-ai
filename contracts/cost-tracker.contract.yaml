@@ -1,0 +1,22 @@
+task_id: cost-tracker
+br: 1
+# F-4 ops layer. The cost YAML is directly lint/schema/rule-checkable.
+verifications:
+  v0:
+    lint:
+    - kind: yaml
+      path_glob: outputs/cost-*.yaml
+  v1:
+    schema:
+      path: contracts/cost.schema.json
+      target_path_glob: outputs/cost-*.yaml
+  v2:
+    rules:
+    - field: total_usd
+      op: ge
+      value: 0
+      target_path_glob: outputs/cost-*.yaml
+    - field: cap_status
+      op: in
+      value: [under, breach]
+      target_path_glob: outputs/cost-*.yaml

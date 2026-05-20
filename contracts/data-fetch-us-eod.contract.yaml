@@ -1,0 +1,23 @@
+task_id: data-fetch-us-eod
+br: 1
+# F-1 data layer. Verification targets the .metadata.json provenance
+# sidecar written alongside the Parquet artifact.
+verifications:
+  v0:
+    lint:
+      - kind: json
+        path_glob: outputs/us-eod-*.metadata.json
+  v1:
+    schema:
+      path: contracts/fetch-metadata.schema.json
+      target_path_glob: outputs/us-eod-*.metadata.json
+  v2:
+    rules:
+      - field: row_count
+        op: gt
+        value: 0
+        target_path_glob: outputs/us-eod-*.metadata.json
+      - field: source_used
+        op: ne
+        value: ""
+        target_path_glob: outputs/us-eod-*.metadata.json

@@ -1,0 +1,8 @@
+task_id: nightly-html-dashboard
+br: 1
+# F-4 ops layer. The output is outputs/dashboard-{date}.html — an HTML
+# document. V0 lint supports only yaml/json/python, so the static page is
+# not doc-verifiable here. The generator enforces its own invariant (the
+# < 5MB size ceiling raises OpsError) and is covered by engine.ops
+# DashboardHtmlGenerator unit tests. Intentionally empty.
+verifications: {}

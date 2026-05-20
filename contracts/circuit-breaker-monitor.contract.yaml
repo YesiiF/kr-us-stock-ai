@@ -1,0 +1,21 @@
+task_id: circuit-breaker-monitor
+br: 4
+verifications:
+  v0:
+    lint:
+    - kind: jsonl
+      path_glob: .workflow/journal/*.jsonl
+  v5:
+    hitl:
+      required: true
+      timeout_seconds: 600
+      channels:
+      - dashboard
+      - cc-permission
+      - telegram
+      - win11toast
+      - smtp
+  v4:
+    judge:
+      sampling: 1.0
+      family_count: 3

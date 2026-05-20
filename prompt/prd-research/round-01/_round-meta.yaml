@@ -1,0 +1,103 @@
+---
+round: 1
+kind: round-meta
+created_at: 2026-05-17
+status: final
+
+purpose: |
+  PRD.md 작성을 위한 1차 광범위 심층조사. 결론 단정이 아닌 선택지·근거·트레이드오프 수집.
+  본 차수는 4 teammate × 2 branch(가정 축) 병렬 조사 형식으로 진행.
+  최종 산출은 "PRD 제작 방향 조언" (PRD 본문 아님).
+
+domain:
+  product: "한국 + 미국 주식 AI 투자 자동화 시스템"
+  host: "사용자 로컬 PC (Windows 11 주, macOS 가능)"
+  framework: "AgenticWorkflow (Claude Code 기반 agentic workflow automation)"
+  parent_project_root: "D:/claude/AgenticWorkflow-main/AgenticWorkflow-main"
+
+anchors:
+  anchor_1_quality_first: |
+    품질 절대우선 — 깊이·근거·정확도가 절대 기준. 속도·토큰·편의는 이유가 될 수 없다.
+  anchor_2_local_only: |
+    로컬 실행 불변 — orchestration·SOT·시크릿·로그는 사용자 PC에만 거주.
+    외부 API의 로컬 호출은 허용. SaaS·클라우드 호스팅·원격 실행 전제는 어떤 형태로도 금지.
+    위반 가능성 발견 시 즉시 표시·중단·보고.
+  anchor_3_no_final_output: |
+    본 차수에서 PRD.md 본문 작성 금지. 1차 조사 결과 + 방향 조언만 산출.
+
+assumption_axis_default: "Claude Code 단독 완결 vs 외부 도구 연동 전제"
+assumption_axis_overrides:
+  OA: "파워 유저 vs 일반 사용자 (페르소나 분기 — 운용성은 사용자 능력의 분기가 더 결정적)"
+
+teammates:
+  - id: WA
+    name: Workflow Architect
+    role: 워크플로우 구조 설계 전문가
+    branches: ["A: Self-Contained", "B: Integrated"]
+    axes_covered: [pipeline-unit, branching-recovery, data-persistence-sot, claudemd-hierarchy, hooks-mapping, multi-teammate, cc-limits]
+    agent_id: aff46a65bbb5a4599
+    duration_ms: 379228
+    output_tokens: 28793
+  - id: SE
+    name: Scenario Explorer
+    role: 사용 시나리오 지형 스캔 전문가
+    branches: ["A: Single-CC", "B: External-Integrated"]
+    axes_covered: [scenario-landscape, alternative-tools, external-data-infra, scenario-card, requirements]
+    agent_id: a5bce5b57262b346c
+    duration_ms: 363546
+    output_tokens: 57645
+    used_websearch: true
+  - id: OA
+    name: Operator Analyst
+    role: 사용자 행동·운용성·안전 분석 전문가
+    branches: ["A: PowerUser_Park", "B: Investor_Lee"]
+    axes_covered: [persona, user-journey, complexity-tolerance, component-mapping, safety-gates, auditability]
+    agent_id: ad1ca2d8e42bd09d4
+    duration_ms: 334287
+    output_tokens: 28048
+  - id: SS
+    name: Sustainability Strategist
+    role: 지속 운영·확장·관찰가능성 분석 전문가
+    branches: ["A: Single-CC", "B: External-Integrated"]
+    axes_covered: [cost-tokens, maintenance, scaling-limits, observability, failure-recovery, safety-gates]
+    agent_id: a12a8dce31d3a2b4b
+    duration_ms: 261042
+    output_tokens: 28144
+
+original_prompt_summary: |
+  한국+미국 주식 AI 투자 시스템을 사용자 로컬 PC에서 Claude Code agentic workflow로 자동 구현.
+  사용자는 이 시스템을 어떻게 만들지 전혀 모르는 상태. 따라서 모든 조사는
+  (선택지 + 근거 + 트레이드오프) 함께 제시해야 함. 결론만 통보는 실패.
+  광범위 조사 축: 로컬 실행 아키텍처 / 에이전트 오케스트레이션 / 자동 트리거 /
+  로컬 LLM·외부 API 선택지 / 권한·보안 / 실패 복구 / 관찰 가능성.
+
+success_criteria_met:
+  - "4 teammate 모두 anchor ② 점검 결과 violation 0건 보고"
+  - "각 teammate 결론에 선택지·근거·트레이드오프 명시"
+  - "SaaS-FLAG 의심 도구를 모든 teammate가 명시 차단"
+  - "자기 점검 3층위 모두 실시 (각 보고서 §자기점검)"
+
+success_criteria_partial:
+  - "Claude Code Max 한도·API 단가의 2026-05 정확 수치는 모든 teammate가 (확인 필요)로 처리"
+  - "법·세무 차원은 모든 teammate가 명시적으로 다루지 않음"
+  - "Hook/MCP/`/fork`의 정확한 사양 일부 미확인"
+
+next_round_candidates:
+  - id: round-02
+    proposed_focus: "기술 심층조사 (Anthropic 한도·Hook 사양·MCP 동작 확인 + 모델 라우팅 정량화)"
+  - id: round-03
+    proposed_focus: "외부 연동 심층조사 (한투 KIS·Alpaca·IBKR·KRX 라이선스·법규)"
+  - id: round-04
+    proposed_focus: "법·세·규제 별도 리서치 (변호사 자문 시점 결정 포함)"
+
+unresolved_count: 9        # crosscut/R01-X-unverified-facts.md
+user_input_needed_count: 12  # crosscut/R01-X-assumptions-needed.md
+parking_lot_total: 22      # crosscut/R01-X-parking-lot-merged.md (4 teammate 합산)
+saas_flag_blocked_count: 6  # crosscut/R01-X-saas-flag-inventory.md
+anchor_2_violations: 0
+
+notes: |
+  본 차수의 종합 결론(이전 턴 산출 'PRD 방향 조언' A/B/C 출력)은 anchor ③에 따라
+  본 저장소에는 보관하지 않는다 — 대화 컨텍스트에 보존됨. 다음 round에서
+  명시적으로 종합 단계로 전환할 때 별도 위치에 보관 권고.
+---

@@ -1,0 +1,31 @@
+task_id: risk-sizer
+br: 3
+# F-2 analysis layer. Orders are HITL-pending (new order = HITL absolute);
+# V2 asserts the hitl_required flag is never dropped.
+verifications:
+  v0:
+    lint:
+    - kind: yaml
+      path_glob: outputs/orders-*.yaml
+  v1:
+    schema:
+      path: contracts/orders.schema.json
+      target_path_glob: outputs/orders-*.yaml
+  v2:
+    rules:
+    - field: order_count
+      op: ge
+      value: 0
+      target_path_glob: outputs/orders-*.yaml
+    - field: hitl_required
+      op: eq
+      value: true
+      target_path_glob: outputs/orders-*.yaml
+    - field: total_risk_pct
+      op: ge
+      value: 0
+      target_path_glob: outputs/orders-*.yaml
+  v4:
+    judge:
+      sampling: 0.2
+      family_count: 1

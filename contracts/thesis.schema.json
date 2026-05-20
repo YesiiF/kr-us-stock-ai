@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/thesis.schema.json",
+  "title": "Thesis artifact",
+  "description": "Schema for outputs/thesis-{market}-{date}.yaml produced by engine.analysis.thesis.ThesisSynthesizer.",
+  "type": "object",
+  "required": ["date", "market", "regime_ref", "pick_count", "universe_size", "picks"],
+  "properties": {
+    "date": { "type": "string", "minLength": 8 },
+    "market": { "type": "string", "minLength": 1 },
+    "regime_ref": { "type": "string", "minLength": 1 },
+    "pick_count": { "type": "integer", "minimum": 0 },
+    "universe_size": { "type": "integer", "minimum": 0 },
+    "picks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ticker",
+          "direction",
+          "confidence",
+          "last_close",
+          "target_price",
+          "stop_loss",
+          "horizon_days"
+        ],
+        "properties": {
+          "ticker": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "direction": { "type": "string", "enum": ["BUY"] },
+          "score": { "type": "number" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "last_close": { "type": "number", "exclusiveMinimum": 0 },
+          "target_price": { "type": "number", "exclusiveMinimum": 0 },
+          "stop_loss": { "type": "number", "minimum": 0 },
+          "horizon_days": { "type": "integer", "minimum": 1 },
+          "rationale": { "type": "string" },
+          "judge_consensus": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

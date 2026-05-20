@@ -1,0 +1,8 @@
+task_id: metric-update-realtime
+br: 1
+# F-4 ops layer. The output is .workflow/metrics.sqlite — a SQLite database,
+# not a YAML/JSON/Python document, so the V0-V2 deterministic layers (which
+# parse single documents) cannot target it. Integrity is exercised instead
+# by engine.ops MetricsStore unit tests and by downstream tasks that read
+# the DB (nightly-html-dashboard, phase-promotion-gate). Intentionally empty.
+verifications: {}

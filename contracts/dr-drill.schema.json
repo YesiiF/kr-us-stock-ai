@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/dr-drill.schema.json",
+  "title": "DR mock drill artifact",
+  "description": "Schema for outputs/dr-drill-{quarter}.yaml produced by engine.ops.dr_drill.DrMockDrillRunner.",
+  "type": "object",
+  "required": [
+    "quarter", "target_rpo_seconds", "target_rto_seconds",
+    "actual_rpo_seconds", "actual_rto_seconds", "stages", "pass"
+  ],
+  "properties": {
+    "quarter": { "type": "string", "minLength": 1 },
+    "target_rpo_seconds": { "type": "integer", "minimum": 1 },
+    "target_rto_seconds": { "type": "integer", "minimum": 1 },
+    "actual_rpo_seconds": { "type": "number", "minimum": 0 },
+    "actual_rto_seconds": { "type": "number", "minimum": 0 },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "name", "duration_seconds", "status"],
+        "properties": {
+          "stage": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string" },
+          "duration_seconds": { "type": "number", "minimum": 0 },
+          "status": { "type": "string", "enum": ["PASS", "FAIL"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "pass": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

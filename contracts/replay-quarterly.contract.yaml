@@ -1,0 +1,18 @@
+task_id: replay-quarterly
+br: 1
+# F-4 ops layer. V0/V1/V2 verify the quarterly replay summary YAML.
+verifications:
+  v0:
+    lint:
+    - kind: yaml
+      path_glob: outputs/replay-*/summary.yaml
+  v1:
+    schema:
+      path: contracts/replay-summary.schema.json
+      target_path_glob: outputs/replay-*/summary.yaml
+  v2:
+    rules:
+    - field: scenario_count
+      op: ge
+      value: 1
+      target_path_glob: outputs/replay-*/summary.yaml

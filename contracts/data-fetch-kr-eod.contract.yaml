@@ -1,0 +1,24 @@
+task_id: data-fetch-kr-eod
+br: 1
+# F-1 data layer. The Parquet artifact itself is not lint/rule-checkable;
+# verification targets the .metadata.json provenance sidecar that the
+# fetcher writes alongside it (engine.fetchers.eod.EodFetcher.run).
+verifications:
+  v0:
+    lint:
+      - kind: json
+        path_glob: outputs/kr-eod-*.metadata.json
+  v1:
+    schema:
+      path: contracts/fetch-metadata.schema.json
+      target_path_glob: outputs/kr-eod-*.metadata.json
+  v2:
+    rules:
+      - field: row_count
+        op: gt
+        value: 0
+        target_path_glob: outputs/kr-eod-*.metadata.json
+      - field: source_used
+        op: ne
+        value: ""
+        target_path_glob: outputs/kr-eod-*.metadata.json

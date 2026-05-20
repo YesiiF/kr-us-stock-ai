@@ -1,0 +1,194 @@
+---
+round: 2
+kind: round-meta
+created_at: 2026-05-17
+status: final
+
+purpose: |
+  PRD.md 작성을 위한 2차 심층조사 — 기술·이론 축 전문화.
+  1차 round의 광범위 조사가 결정 못 한 "선택지·근거·한계·반증" 중
+  Claude Code 플랫폼 사양 / LLM·도구호출 / 에이전트 이론 / 자동화 런타임 / 평가 방법론
+  5축을 깊이 우선으로 탐색. 결론 단정 금지. 본 차수는 5 teammate × 2 branch(상충 관점)
+  병렬 조사 형식. 최종 산출은 "PRD 제작 방향 조언" (PRD 본문 아님).
+
+domain:
+  product: "한국 + 미국 주식 AI 투자 자동화 시스템"
+  host: "사용자 로컬 PC (Windows 11 주, macOS 가능)"
+  framework: "AgenticWorkflow (Claude Code 기반 agentic workflow automation)"
+  parent_project_root: "D:/claude/AgenticWorkflow-main/AgenticWorkflow-main"
+
+anchors:
+  anchor_1_quality_first: |
+    품질 절대우선 — 깊이·근거·정확도가 절대 기준. 속도·토큰·편의는 이유가 될 수 없다.
+    기술·이론 축에서는 "선택지·근거·한계·반증 사례"까지 확보해야 품질로 인정.
+  anchor_2_local_only: |
+    로컬 실행 불변 — orchestration·SOT·시크릿·로그는 사용자 PC에만 거주.
+    외부 API의 로컬 호출은 허용. SaaS·클라우드 호스팅·원격 실행 전제는 어떤 형태로도 금지.
+    모든 선택지에 [LOCAL-OK / LOCAL-PARTIAL / LOCAL-BLOCKED] 태그 의무.
+    LOCAL-BLOCKED 항목은 한 줄 근거 필수. 위반 가능성 발견 시 즉시 표시·중단·보고.
+  anchor_3_no_final_output: |
+    본 차수에서 PRD.md 본문 작성 금지. 2차 조사 결과 + 방향 조언만 산출.
+    조언 자체(이전 턴 A/B/C 출력)는 본 저장소에 보관하지 않으며 대화 컨텍스트에 보존.
+
+assumption_axis_default: "각 teammate가 자신의 영역 내에서 상충하는 2개 관점을 동시 실행"
+assumption_axis_per_teammate:
+  PI: "Branch 1.1 Maximum Utilization vs Branch 1.2 Limitation-Aware (Claude Code 내장 기능 한계)"
+  LM: "Branch 2.1 Cloud-First vs Branch 2.2 Local-LLM-Friendly"
+  AT: "Branch 5.1 Modern Agentic Theory vs Branch 5.2 Established Automation Theory"
+  AR: "Branch 4.A Claude-Code-Native vs Branch 4.B OS-Native"
+  EM: "Branch 5.A Rigorous Pre-Production vs Branch 5.B Continuous Online"
+
+teammates:
+  - id: PI
+    name: Platform-Internals Investigator
+    role: Claude Code 플랫폼 자체 사양·한계·미문서화 동작
+    branches: ["1.1 Maximum Utilization", "1.2 Limitation-Aware"]
+    axes_covered:
+      - hooks-mapping
+      - multi-teammate
+      - claudemd-hierarchy
+      - permissions-security
+      - skill-system
+      - mcp-transport
+      - context-compaction
+      - sandbox-permissions
+    agent_id: a5abdba91da1ee9fc
+    duration_ms: 392292
+    output_tokens: 146951
+    used_websearch: true
+    axes_count: 8
+  - id: LM
+    name: LLM-Stack & Tool-Calling Analyst
+    role: 모델·추론·도구호출·구조화 출력·라우팅·prompt cache·RAG
+    branches: ["2.1 Cloud-First", "2.2 Local-LLM-Friendly"]
+    axes_covered:
+      - model-pricing
+      - local-llm-inference
+      - local-llm-models
+      - tool-calling-paradigms
+      - structured-output
+      - model-routing
+      - prompt-caching
+      - embedding-rag
+    agent_id: a1ae69ef87e5a16c5
+    duration_ms: 310118
+    output_tokens: 56442
+    used_websearch: true
+    axes_count: 8
+  - id: AT
+    name: Agent-Theory Expert
+    role: 오케스트레이션·플래닝·메모리·도구 학습·결정성·고전 원칙·안전 정렬
+    branches: ["5.1 Modern Agentic Theory", "5.2 Established Automation Theory"]
+    axes_covered:
+      - agent-paradigms
+      - planning-reflection
+      - multi-agent-patterns
+      - memory-architecture
+      - tool-learning-theory
+      - determinism-reproducibility
+      - classical-automation-principles
+      - safety-alignment-theory
+    agent_id: a5e3ee1cc671a4cd7
+    duration_ms: 546971
+    output_tokens: 28973
+    used_websearch: true
+    axes_count: 8
+  - id: AR
+    name: Automation-Runtime Engineer
+    role: 스케줄링·트리거·샌드박싱·실패복구·관측·알림·재해복구
+    branches: ["4.A Claude-Code-Native", "4.B OS-Native"]
+    axes_covered:
+      - scheduling-trigger
+      - process-persistence
+      - sandbox-permissions
+      - file-locking-concurrency
+      - failure-recovery
+      - observability
+      - notification-alerts
+      - disaster-recovery
+    agent_id: a87ef4fa85a716aa9
+    duration_ms: 462559
+    output_tokens: 29232
+    used_websearch: true
+    axes_count: 8
+  - id: EM
+    name: Evaluation-Methodology Specialist
+    role: 에이전트/LLM/트레이딩 평가 + 승급 게이트 + 회귀 테스트 + 신뢰 메트릭
+    branches: ["5.A Rigorous Pre-Production", "5.B Continuous Online"]
+    axes_covered:
+      - agent-benchmarks
+      - llm-eval-frameworks
+      - llm-as-judge
+      - trading-stat-foundations
+      - trading-performance-metrics
+      - paper-to-live-validation
+      - system-regression-test
+      - user-trust-metrics
+      - evaluation-meta-cost
+    agent_id: a625ade98a9004709
+    duration_ms: 413251
+    output_tokens: 29319
+    used_websearch: true
+    axes_count: 9
+
+teammates_total: 5
+digest_files_total: 41
+crosscut_files_total: 5
+
+original_prompt_summary: |
+  한국+미국 주식 AI 투자 시스템(로컬 PC, Claude Code agentic workflow)의 PRD 작성을 위한
+  2차 심층조사. 1차 광범위 조사 이후 "기술·이론 축"이 더 깊이 필요해서 발주.
+  사용자는 시스템을 어떻게 만들지 전혀 모르는 상태 — 각 기술·이론은
+  (작동 원리 → 전제 조건 → 트레이드오프 → 한계 → 반증 사례) + 로컬 실행 태그까지.
+  결론만 통보 금지. 5 teammate × 2 branch 동시 실행 패턴.
+
+success_criteria_met:
+  - "5 teammate 모두 anchor ② 점검 결과 violation 0건 보고"
+  - "각 teammate 결론에 선택지·근거·트레이드오프 + 로컬 실행 태그 명시"
+  - "SaaS-FLAG 추가 식별: mcp__claude_ai_* connector군 + /schedule cloud routine + LangSmith/Datadog 등"
+  - "1차 미해결 사실 #3~#7 (Claude Code 플랫폼 사양) verified로 갱신"
+  - "1차 파킹 로트 T1·T2·T3·T4·T5·T7·T8·M1·M3·M4·M5·R7·R8 처리"
+  - "자기 점검 3층위 모두 실시 (각 보고서 §자기점검)"
+  - "이론 항목에 원저자/논문/발표년도 명시 (AT 보고서 40+ 이론 모두)"
+
+success_criteria_partial:
+  - "Anthropic 단가 ($5/$25 Opus, $3/$15 Sonnet, $1/$5 Haiku) — 다수 출처 합의지만 공식 페이지 직접 검증 권고"
+  - "Max 20x weekly Opus 24~40hr 추정 — 3rd party 측정치, 공식 미공개"
+  - "BFCL v4 agentic split 모델별 ranking 일부 미공개"
+  - "Llama 3.1 405B BFCL 0.885 데이터 시점 불명확 — Llama 4 시대 갱신 여부 미확인"
+  - "Windows native sandbox (AppContainer/Job Object의 Claude Code 통합) 미문서화 — [LOCAL-PARTIAL]"
+  - "MCP WebSocket transport schema 존재하나 docs 빈약 — 실험적 추정"
+
+next_round_candidates:
+  - id: round-02b
+    proposed_focus: "Claude Code 미해소 사양 보충 (apiKeyHelper/headersHelper 보안 / CLAUDE_CODE_REMOTE / Effort level 토큰 매핑 / maxResultSizeChars ceiling / Anthropic batch API 50%) + 한국어 금융 도메인 fine-tune 가용성 + MCP를 통한 로컬 모델 tool use"
+  - id: round-03
+    proposed_focus: "외부 연동 심층조사 (한투 KIS·키움·이베스트·Alpaca·IBKR·KRX 라이선스·법규·idempotency 지원 여부)"
+  - id: round-04
+    proposed_focus: "법·세·규제 별도 리서치 (자본시장법·SEC·자동매매 등록·양도세·W-8BEN·변호사 자문 시점)"
+  - id: round-05
+    proposed_focus: "이론 보충 (causal inference for attribution · multi-armed bandit for strategy allocation · adversarial robustness against prompt injection · LLM training cutoff leakage · false negative cost evaluation)"
+
+unresolved_count: 4
+  # R01-X-unverified-facts.md의 #1, #2, #8, #9 (Max 한도·API 단가 공식 검증 + 키움 OpenAPI+ + Lean KRX)
+user_input_needed_count: 12
+  # R01-X-assumptions-needed.md 갱신 없음 (round-02는 기술·이론 축, 사용자 가정 직접 다루지 않음)
+parking_lot_total_remaining: 14
+  # R01-X-parking-lot-merged.md에서 본 차수 처리 후 잔여 (외부 연동 7건 + 사용자 행동 5건 + 법규 잔여 2건 = round-03/04 후보)
+saas_flag_blocked_count_new: 9
+  # round-02 신규 식별 SaaS-FLAG (mcp__claude_ai_* 6종 connector + /schedule cloud routine + LangSmith cloud + Datadog cloud)
+anchor_2_violations: 0
+
+notes: |
+  본 차수의 종합 결론(이전 턴 산출 'PRD 방향 조언' A/B/C 출력)은 anchor ③에 따라
+  본 저장소에는 보관하지 않는다 — 대화 컨텍스트에 보존됨.
+  다음 round에서 명시적으로 종합 단계로 전환할 때 별도 위치에 보관 권고.
+
+  round-02 적재 시 추가 작업:
+  - _meta/axes-taxonomy.md: round-02 매핑 + 신규 canonical 30개 추가 (변경 이력 등재).
+  - INDEX.md: round-02 매트릭스 행 + teammate 표 (PI/LM/AT/AR/EM) + 핵심 진입점 추가.
+  - round-01/crosscut/R01-X-unverified-facts.md: 본문 명시 규칙에 따라 #3~#7 verified 인라인 갱신.
+  - round-01/crosscut/R01-X-parking-lot-merged.md: 본문 명시 §차수별 처리 진척 표에 round-02 처리 항목 등재.
+
+  raw 보고서 보존 원칙: verbatim (편집 금지, frontmatter만 추가). agent의 메타 발언("I now have enough material..." 등)도 그대로 보존.
+---

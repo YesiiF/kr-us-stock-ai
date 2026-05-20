@@ -1,0 +1,18 @@
+task_id: phase-promotion-gate
+br: 1
+# F-4 ops layer. V0/V1/V2 verify the promotion-gate YAML.
+verifications:
+  v0:
+    lint:
+    - kind: yaml
+      path_glob: outputs/promotion-*.yaml
+  v1:
+    schema:
+      path: contracts/promotion.schema.json
+      target_path_glob: outputs/promotion-*.yaml
+  v2:
+    rules:
+    - field: current_phase
+      op: in
+      value: [1, 2, 3]
+      target_path_glob: outputs/promotion-*.yaml

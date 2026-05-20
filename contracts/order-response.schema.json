@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/order-response.schema.json",
+  "title": "Broker order response artifact",
+  "description": "Schema for outputs/{market}-order-response-{id}.json produced by engine.execution.order_router.OrderRouter.",
+  "type": "object",
+  "required": ["broker", "client_order_id", "broker_order_id", "ticker", "status"],
+  "properties": {
+    "broker": { "type": "string", "minLength": 1 },
+    "client_order_id": { "type": "string", "minLength": 1 },
+    "broker_order_id": { "type": "string" },
+    "ticker": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "ACCEPTED", "PARTIAL", "FILLED", "REJECTED", "CANCELLED"]
+    },
+    "fill_price": { "type": ["number", "null"], "minimum": 0 },
+    "fill_quantity": { "type": "integer", "minimum": 0 },
+    "slippage": { "type": ["number", "null"] },
+    "placed_at": { "type": "string" },
+    "note": { "type": "string" }
+  },
+  "additionalProperties": true
+}

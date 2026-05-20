@@ -1,0 +1,24 @@
+[server]
+# Anchor ②: localhost only. Never bind external interfaces (D5 PC-only Phase 1-2).
+address = "127.0.0.1"
+port = 8501
+headless = true
+runOnSave = true
+fileWatcherType = "auto"
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+serverPort = 8501
+
+[theme]
+base = "dark"
+primaryColor = "#1f77b4"
+backgroundColor = "#0e1117"
+secondaryBackgroundColor = "#1c2030"
+textColor = "#fafafa"
+font = "sans serif"
+
+[logger]
+level = "info"

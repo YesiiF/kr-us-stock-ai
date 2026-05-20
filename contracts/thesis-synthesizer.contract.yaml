@@ -1,0 +1,28 @@
+task_id: thesis-synthesizer
+br: 2
+# F-2 analysis layer. V4 multi-judge gate samples 20% with family
+# separation (Anthropic + Qwen3 local); the LLM call itself is deferred
+# to the orchestrator's JudgeBackend.
+verifications:
+  v0:
+    lint:
+    - kind: yaml
+      path_glob: outputs/thesis-*.yaml
+  v1:
+    schema:
+      path: contracts/thesis.schema.json
+      target_path_glob: outputs/thesis-*.yaml
+  v2:
+    rules:
+    - field: pick_count
+      op: ge
+      value: 0
+      target_path_glob: outputs/thesis-*.yaml
+    - field: market
+      op: ne
+      value: ""
+      target_path_glob: outputs/thesis-*.yaml
+  v4:
+    judge:
+      sampling: 0.2
+      family_count: 2

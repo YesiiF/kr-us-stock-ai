@@ -1,0 +1,21 @@
+task_id: hitl-multichannel-resolver
+br: 5
+verifications:
+  v0:
+    lint:
+    - kind: json
+      path_glob: .workflow/hitl/{approved,rejected}/*.json
+  v5:
+    hitl:
+      required: true
+      timeout_seconds: 600
+      channels:
+      - dashboard
+      - cc-permission
+      - telegram
+      - win11toast
+      - smtp
+  v4:
+    judge:
+      sampling: 1.0
+      family_count: 3

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/cost.schema.json",
+  "title": "Daily cost artifact",
+  "description": "Schema for outputs/cost-{date}.yaml produced by engine.ops.cost_tracker.CostTracker.",
+  "type": "object",
+  "required": [
+    "date", "llm", "broker", "data",
+    "total_usd", "monthly_to_date_usd", "cap_status", "downgrade_signal"
+  ],
+  "properties": {
+    "date": { "type": "string", "minLength": 8 },
+    "llm": { "type": "object" },
+    "broker": { "type": "object" },
+    "data": { "type": "object" },
+    "total_usd": { "type": "number", "minimum": 0 },
+    "monthly_to_date_usd": { "type": "number", "minimum": 0 },
+    "cap_status": { "type": "string", "enum": ["under", "breach"] },
+    "downgrade_signal": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

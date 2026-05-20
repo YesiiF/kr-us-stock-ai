@@ -1,0 +1,7 @@
+task_id: dashboard-start
+br: 1
+verifications:
+  v0:
+    lint:
+    - kind: yaml
+      path_glob: .workflow/state.yaml

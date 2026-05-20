@@ -1,0 +1,22 @@
+task_id: regime-classifier
+br: 1
+# F-2 analysis layer. Output YAML is directly lint/schema/rule-checkable.
+verifications:
+  v0:
+    lint:
+    - kind: yaml
+      path_glob: outputs/regime-*.yaml
+  v1:
+    schema:
+      path: contracts/regime.schema.json
+      target_path_glob: outputs/regime-*.yaml
+  v2:
+    rules:
+    - field: confidence
+      op: ge
+      value: 0
+      target_path_glob: outputs/regime-*.yaml
+    - field: global_regime
+      op: in
+      value: [risk-on, risk-off, transitional]
+      target_path_glob: outputs/regime-*.yaml

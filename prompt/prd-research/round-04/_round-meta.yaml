@@ -1,0 +1,222 @@
+---
+round: 4
+kind: round-meta
+created_at: 2026-05-19
+status: final
+
+purpose: |
+  PRD.md 작성을 위한 4차 심층조사 — 외부 연동 기술·문서·구체적 구현 방법 축 전문화.
+  1차 광범위 + 2차 기술·이론 + 3차 코딩·구현 에 이은 4차로, "이 시스템이 잘 작동하는 데
+  필요한 외부 시스템·도구·서비스 와의 연동" 의 깊이 있는 조사. 5 teammate × 2 branch
+  (상충 접근) 병렬 조사 형식. 최종 산출은 "PRD 제작 방향 조언" (PRD 본문 아님).
+  공식 문서·실제 작동 검증·LOCAL 태그·실패 모드 + 복구 전략을 반드시 포함.
+
+  사용자 합의 추가 고정 제약 (LI 영역 핵심):
+  OpenAI / Gemini 는 사용자가 이미 구독 계정 보유. API key 직접 호출 금지.
+  Claude Code CLI 가 사용자 구독 계정을 CLI 내부에서 연결·호출하는 방식만 조사.
+
+domain:
+  product: "한국 + 미국 주식 AI 투자 자동화 시스템"
+  host: "사용자 로컬 PC (Windows 11 주, macOS 가능)"
+  framework: "AgenticWorkflow (Claude Code 기반 agentic workflow automation)"
+  parent_project_root: "D:/claude/AgenticWorkflow-main"
+
+anchors:
+  anchor_1_quality_first: |
+    품질 절대우선 — 공식 문서 + 실제 연결 가능 여부 + 안정성·설정 복잡도 평가 절대 기준.
+    "可能" 추상 표현 금지. 실패 모드 + 복구 전략까지 명시해야 품질로 인정.
+    속도·토큰·편의는 이유가 될 수 없다.
+  anchor_2_local_only: |
+    로컬 실행 불변 — 모든 선택지에 [LOCAL-OK / LOCAL-PARTIAL / LOCAL-BLOCKED] 태그.
+    LOCAL-BLOCKED 항목은 한 줄 근거 필수. 트레이딩 핵심 경로 SaaS 의존 금지.
+    OpenAI/Gemini 는 사용자 구독 CLI 호출 방식만 [LOCAL-PARTIAL] 인정, API key 직접 호출 [LOCAL-BLOCKED].
+  anchor_3_no_final_output: |
+    본 차수에서 PRD.md 본문 작성 금지. 4차 조사 결과 + 방향 조언만 산출.
+    조언 자체(이전 턴 A/B/C 출력 + Phase 2/3/4 통합)는
+    `crosscut/R04-X-phase234-synthesis.md` 에 압축 보관.
+
+  사용자_escalation_resolved:
+    issue: "Gemini CLI oauth-personal 우회 = Google 2026-04 ToS 위반 (계정 정지 위험)"
+    resolution: "옵션 A 채택 — OpenAI Codex 만 add-on (codex-plugin-cc 공식), Gemini 차단 + round-05 Vertex AI key 의지 변경 검토 deferred"
+
+assumption_axis_default: "각 teammate 가 자기 영역 내에서 상충하는 2개 통합 접근을 동시 탐색"
+assumption_axis_per_teammate:
+  BI: "Branch 1.1 Self-built stdio MCP wrapper vs Branch 1.2 Vendor library direct import"
+  DI: "Branch 2.1 Heavy local cache (Parquet) vs Branch 2.2 On-demand fetch"
+  LI: "Branch 3.1 Multi-LLM via subscription CLI vs Branch 3.2 Anthropic + 로컬 LLM 보조"
+  AI: "Branch 4.1 Centralized sops + age vs Branch 4.2 Per-broker OS keychain"
+  OI: "Branch 5.1 Full self-host (Langfuse + Prom + Grafana + Loki) vs Branch 5.2 Minimal (file log + toast + Telegram)"
+
+teammates:
+  - id: BI
+    name: Broker Integration Specialist
+    role: 한국·미국 broker (KIS / Alpaca / IBKR / 키움 OpenAPI+ / 키움 REST / LS) 연동
+    branches: ["1.1 Self-built stdio MCP", "1.2 Vendor library direct"]
+    axes_covered:
+      - broker-mcp-vs-vendor-lib
+      - broker-idempotency-matrix
+      - broker-brackets-oco-matrix
+      - broker-token-refresh
+      - broker-failure-recovery
+      - mcp-supervisor
+      - hitl-broker-integration
+    agent_id: a7b6e9078003309a6
+    duration_ms: 1259169
+    output_tokens: 95548
+    used_websearch: true
+    axes_count: 7
+    first_attempt: succeeded
+  - id: DI
+    name: Data Integration Specialist
+    role: 시장 데이터 (DART/SEC EDGAR/FMP/Polygon/Finnhub/yfinance/KRX/FRED) 연동
+    branches: ["2.1 Heavy local cache", "2.2 On-demand fetch"]
+    axes_covered:
+      - data-source-survey
+      - data-caching-strategy
+      - data-rate-limit-budget
+      - data-replay-sourcing
+      - data-redundancy-failover
+    agent_id: a833238a0103d4d0c
+    duration_ms: 191494
+    output_tokens: 57199
+    used_websearch: true
+    axes_count: 5
+    first_attempt: timeout_600s
+    retry_succeeded: true
+    retry_scope: compressed (max 800 lines, WebSearch ≤10)
+  - id: LI
+    name: LLM Integration Specialist
+    role: 다중 LLM (Anthropic + OpenAI 구독 + Gemini 구독 + 로컬 Qwen3/Llama) 연동
+    branches: ["3.1 Multi-LLM via subscription CLI", "3.2 Anthropic + 로컬 LLM"]
+    axes_covered:
+      - subscription-cli-catalog
+      - multi-llm-cli-bypass
+      - local-llm-judge-role-mapping
+      - llm-role-matrix-per-domain
+      - gemini-tos-escalation
+    agent_id: aa17c7160793eb51e
+    duration_ms: 242223
+    output_tokens: 62321
+    used_websearch: true
+    axes_count: 5
+    first_attempt: timeout_595s
+    retry_succeeded: true
+    retry_scope: compressed (max 600 lines, WebSearch ≤8)
+    critical_finding: "Gemini CLI oauth-personal 우회 = Google 2026-04 ToS 위반"
+  - id: AI
+    name: Authentication & Security Integration
+    role: 시크릿 관리 (broker key, OAuth refresh, Anthropic, Telegram) + DR
+    branches: ["4.1 Centralized sops + age", "4.2 Per-broker OS keychain"]
+    axes_covered:
+      - secret-inventory
+      - sops-age-yubikey
+      - os-keychain-cross-platform
+      - hybrid-secret-storage
+      - token-rotation-matrix
+      - emergency-revoke-runbook
+      - output-secret-filter-extension
+      - dr-rpo-rto
+    agent_id: a56fe46365c0d823d
+    duration_ms: 512733
+    output_tokens: 43360
+    used_websearch: true
+    axes_count: 8
+    first_attempt: timeout_600s
+    retry_succeeded: true
+    retry_scope: compressed (max 600 lines, WebSearch ≤8)
+  - id: OI
+    name: Observability & Notification Integration
+    role: 관측 (Langfuse / Prom / Grafana) + 알림 (Telegram / Desktop / ntfy)
+    branches: ["5.1 Full self-host stack", "5.2 Minimal stack"]
+    axes_covered:
+      - metric-inventory
+      - langfuse-self-host
+      - prometheus-grafana-self-host
+      - loki-log-aggregation
+      - telegram-bot-standalone
+      - desktop-notification
+      - sqlite-html-dashboard
+      - hitl-multi-channel
+      - obs-stack-comparison
+    agent_id: a70b9f417755e9ec8
+    duration_ms: 705686
+    output_tokens: 66048
+    used_websearch: true
+    axes_count: 9
+    first_attempt: succeeded
+
+teammates_total: 5
+digest_files_total: 34   # BI 7 + DI 5 + LI 5 + AI 8 + OI 9
+crosscut_files_total: 5
+
+original_prompt_summary: |
+  한국+미국 주식 AI 투자 시스템(로컬 PC, Claude Code agentic workflow)의 PRD 작성을 위한
+  4차 심층조사. 1~3차 완료 이후 "외부 연동 기술·공식 문서·구현 방법 축" 이 더 깊이 필요해서 발주.
+  사용자는 시스템을 어떻게 만들지 전혀 모르는 상태 — 각 연동은
+  (공식 문서 / 인증·권한 모델 / 호출 방식 / rate limit·비용 / 실패 처리 / 로컬 실행 적합성)
+  까지. 결론만 통보 금지. 5 teammate × 2 branch 동시 실행 + Phase 2 4관점 토론 + Phase 3 3시나리오 + Phase 4 통합.
+
+  사용자 확정 제약 (LI 핵심):
+  OpenAI / Gemini 는 API key 직접 호출 금지. Claude Code CLI 가 사용자 구독 계정 호출만.
+  → 조사 결과 Gemini 는 ToS 위반으로 합법 우회 불가능 — 사용자 옵션 A (Codex 만, Gemini 차단) 채택.
+
+success_criteria_met:
+  - "5 teammate 모두 anchor ② 점검 결과 violation 0건 보고"
+  - "각 teammate 결론에 공식 문서 인용 + 의사 코드/구조 예시 + LOCAL 태그 명시"
+  - "BI 6 broker × idempotency/brackets/rate limit 매트릭스 완성"
+  - "DI 30+ source × LOCAL 태그 + rate limit + 비용 매트릭스 완성"
+  - "LI Gemini ToS 위반 발견 → 사용자 escalation 옵션 A 결정 적재"
+  - "AI 8 시크릿 × hybrid 저장소 매트릭스 + 5분 응급 revoke + DR 30분 RTO 절차"
+  - "OI 36 metric inventory + dashboard 템플릿 4종 + 1인 PC 적합성 평가"
+  - "Phase 2/3/4 통합 — Balanced 시나리오를 본 PRD scope default 권장"
+
+success_criteria_partial:
+  - "BI KIS WebSocket H0STCNI0 정확한 protocol (JSON schema/ping interval) 미정독 — round-05 후속"
+  - "BI 키움 REST API 정확한 idempotency/bracket 지원 (개발자 콘솔 인증 필요)"
+  - "DI BOK ECOS 정확한 rate limit 미공개 — support ticket 권고"
+  - "DI KRX 직접 다운로드 OTP 세션 lifetime ~30min (empirical)"
+  - "LI OpenAI codex-plugin-cc burn rate 실측 미실시 — 운영 후 검증"
+  - "AI YubiKey firmware update 분기 점검 절차 별도 SOP 필요"
+  - "OI Anthropic Claude Code 자체 OTel export 미지원 — 우회 필요"
+
+next_round_candidates:
+  - id: round-05
+    proposed_focus: "법·세·규제 + Gemini Vertex AI key 의지 변경 검토 + 자본시장법 audit trail 5년 보존"
+  - id: round-02b
+    proposed_focus: "Claude Code 미해소 사양 + 한국어 금융 fine-tune (round-02/03 누적 25 후보)"
+  - id: round-06
+    proposed_focus: "이론 보충 (causal inference / bandit / adversarial / training cutoff)"
+  - id: round-04b
+    proposed_focus: "KIS WebSocket H0STCNI0 + 키움 REST 개발자 콘솔 인증 후 정독 + IBKR 자동화 일요일 reset 모니터링"
+
+unresolved_count: 7
+  # BI WebSocket + 키움 REST 정확 사양 / DI ECOS rate / LI Codex burn rate / AI YubiKey firmware / OI Claude Code OTel
+user_input_needed_count: 1
+  # Gemini Vertex AI API key 의지 변경 여부 (round-05 결정)
+parking_lot_total_new: 50+
+  # 5 teammate 보조 보고서 각각 파킹 로트 + 위 unresolved
+saas_flag_blocked_count_new: 1
+  # Gemini CLI oauth-personal 우회 = LOCAL-BLOCKED-POLICY 신규 식별
+anchor_2_violations: 0
+
+notes: |
+  본 차수의 종합 결론 (이전 턴 산출 'PRD 방향 조언' A/B/C + Phase 2/3/4 통합) 은
+  `crosscut/R04-X-phase234-synthesis.md` 에 압축 보관. 단정 회피, 선택지·근거·트레이드오프 형식.
+
+  사용자 escalation 결정 (Gemini 처리):
+  - 옵션 A 채택 = Branch 3.2 (Anthropic + 로컬) default + OpenAI Codex 부분 add-on (codex-plugin-cc 공식)
+  - Gemini 는 차단 (round-05 Vertex AI API key 의지 변경 deferred)
+
+  round-04 적재 시 추가 작업:
+  - _meta/axes-taxonomy.md: round-04 매핑 + 신규 canonical 외부 연동 카테고리 추가
+  - INDEX.md: round-04 매트릭스 행 + teammate 표 (BI/DI/LI/AI/OI) + 핵심 진입점 추가
+  - INDEX.md: round-04 = "외부 연동" 최종 정의 (round-03 = 코딩·구현 으로 시프트 완료)
+
+  raw 보고서 보존 원칙: verbatim (편집 금지, frontmatter 만 추가).
+  3 영역 (DI/LI/AI) 은 stream timeout 후 compressed retry 결과 — raw 표시.
+
+  Stream timeout 분석:
+  - 첫 시도 5건 중 3건 600s watchdog 실패 (DI/LI/AI), 2건 (BI 1259s / OI 705s) 성공
+  - 재실행 시 compressed scope (max 600-800 lines, WebSearch ≤8-10) 로 모두 성공
+  - 교훈: WebSearch heavy + 대형 보고서 작성 시 stream budget 한계
+---

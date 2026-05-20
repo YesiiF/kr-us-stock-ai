@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/promotion.schema.json",
+  "title": "Phase-promotion gate artifact",
+  "description": "Schema for outputs/promotion-{date}.yaml produced by engine.ops.promotion_gate.PromotionGateChecker.",
+  "type": "object",
+  "required": ["current_phase", "next_phase", "eligible", "criteria", "notes"],
+  "properties": {
+    "current_phase": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "next_phase": { "type": ["integer", "null"], "minimum": 2, "maximum": 3 },
+    "eligible": { "type": "boolean" },
+    "criteria": { "type": "object" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

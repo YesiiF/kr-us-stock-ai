@@ -1,0 +1,193 @@
+---
+round: 3
+kind: round-meta
+created_at: 2026-05-19
+status: final
+
+purpose: |
+  PRD.md 작성을 위한 3차 심층조사 — 코딩·구현 기술 축 전문화.
+  1차 광범위 + 2차 기술·이론에 이은 3차로, "Claude Code의 task management /
+  fork / agent-teams / Agent Swarm / orchestrator / sub-agents / skills /
+  hooks / commands / task verification 을 어떻게 조합해서 workflow.md를
+  실제로 구현하느냐"의 코드 수준 패턴 조사. 5 teammate × 2 branch(상충 접근)
+  병렬 조사 형식. 최종 산출은 "PRD 제작 방향 조언" (PRD 본문 아님).
+  의사 코드 또는 구조 예시를 반드시 포함하는 것이 본 차수의 품질 기준.
+
+domain:
+  product: "한국 + 미국 주식 AI 투자 자동화 시스템"
+  host: "사용자 로컬 PC (Windows 11 주, macOS 가능)"
+  framework: "AgenticWorkflow (Claude Code 기반 agentic workflow automation)"
+  parent_project_root: "D:/claude/AgenticWorkflow-main"
+
+anchors:
+  anchor_1_quality_first: |
+    품질 절대우선 — 의사 코드/구조 예시까지 포함된 깊이가 절대 기준.
+    추상적 "가능하다" 주장 금지. 코드 수준의 구체적 차이를 반드시 명시.
+    속도·토큰·편의는 이유가 될 수 없다.
+  anchor_2_local_only: |
+    로컬 실행 불변 — 모든 선택지에 [LOCAL-OK / LOCAL-PARTIAL / LOCAL-BLOCKED] 태그 의무.
+    LOCAL-BLOCKED 항목은 한 줄 근거 필수. 트레이딩 핵심 경로에서 SaaS·클라우드 의존 금지.
+  anchor_3_no_final_output: |
+    본 차수에서 PRD.md 본문 작성 금지. 3차 조사 결과 + 방향 조언만 산출.
+    조언 자체(이전 턴 A/B/C 출력 + Phase 2/3/4 통합)는 본 저장소의
+    R03-X-phase234-synthesis.md 에 압축 보관 (raw 회신과 별도).
+
+assumption_axis_default: "각 teammate가 자기 영역 내에서 상충하는 2개 구현 접근을 동시 탐색"
+assumption_axis_per_teammate:
+  WS: "Branch 1.1 Declarative Workflow vs Branch 1.2 Procedural Workflow"
+  OC: "Branch 2.1 Centralized Orchestration vs Branch 2.2 Distributed (Swarm) Orchestration"
+  SH: "Branch 3.1 General-Purpose Skills vs Branch 3.2 Workflow-Specific Skills"
+  VQ: "Branch 4.1 Strict Verification vs Branch 4.2 Selective Verification"
+  SR: "Branch 5.1 File-Based State vs Branch 5.2 Structured State Machine"
+
+teammates:
+  - id: WS
+    name: Workflow Script Architect
+    role: workflow.md 구조·태스크 정의·의존성·exit criteria 표현
+    branches: ["1.1 Declarative", "1.2 Procedural"]
+    axes_covered:
+      - workflow-script-style
+      - task-definition-format
+      - exit-criteria-evaluation
+      - claudemd-hierarchy
+      - branching-recovery
+      - pipeline-unit
+      - safety-gates
+    agent_id: aa7a7fd22ec58f673
+    duration_ms: 439423
+    output_tokens: 85141
+    used_websearch: false
+    axes_count: 7
+  - id: OC
+    name: Agent Orchestration Coder
+    role: orchestrator-subagent 패턴·Task Management·`/fork`·Agent Teams
+    branches: ["2.1 Centralized", "2.2 Distributed (Swarm)"]
+    axes_covered:
+      - orchestration-pattern
+      - multi-teammate
+      - subagent-isolation-strategy
+      - task-graph-runner
+      - multi-agent-patterns
+      - data-persistence-sot
+      - failure-recovery
+    agent_id: a2e0450fa8f1aba64
+    duration_ms: 525224
+    output_tokens: 68332
+    used_websearch: false
+    axes_count: 7
+  - id: SH
+    name: Skills & Hooks Developer
+    role: Skill 카탈로그·Hook 매핑·custom commands·DNA 유전 표면
+    branches: ["3.1 General-Purpose", "3.2 Workflow-Specific"]
+    axes_covered:
+      - skill-catalog-strategy
+      - skill-system
+      - skill-listing-budget
+      - hooks-mapping
+      - hook-event-mapping-domain
+      - slash-command-design
+      - hybrid-layered-architecture
+    agent_id: a95384462f4492711
+    duration_ms: 524158
+    output_tokens: 61637
+    used_websearch: false
+    axes_count: 7
+  - id: VQ
+    name: Verification & Quality Coder
+    role: 5계층 검증 + blast-radius 분류 + HITL/circuit-breaker/kill-switch 통합
+    branches: ["4.1 Strict", "4.2 Selective"]
+    axes_covered:
+      - verification-layer
+      - blast-radius-classification
+      - llm-as-judge
+      - judge-bias-controls
+      - safety-gates
+      - user-trust-metrics
+      - system-regression-test
+      - hybrid-layered-architecture
+    agent_id: afa44e1e99bd88c1f
+    duration_ms: 477900
+    output_tokens: 59296
+    used_websearch: false
+    axes_count: 8
+  - id: SR
+    name: State & Recovery Coder
+    role: SOT 스키마·FSM·Saga 보상·KIS dedup·재해 복구
+    branches: ["5.1 File-Based", "5.2 Structured State Machine"]
+    axes_covered:
+      - state-file-schema
+      - data-persistence-sot
+      - fsm-transitions-declaration
+      - failure-recovery
+      - saga-compensation-trading
+      - client-side-idempotency-dedup
+      - disaster-recovery
+      - hybrid-layered-architecture
+    agent_id: a121df396b3466c20
+    duration_ms: 501036
+    output_tokens: 68222
+    used_websearch: false
+    axes_count: 8
+
+teammates_total: 5
+digest_files_total: 37
+crosscut_files_total: 5
+
+original_prompt_summary: |
+  한국+미국 주식 AI 투자 시스템(로컬 PC, Claude Code agentic workflow)의 PRD 작성을 위한
+  3차 심층조사. 1차 광범위·2차 기술이론 완료 이후 "코딩·구현 기술 축"이 더 깊이 필요해서 발주.
+  사용자는 시스템을 어떻게 만들지 전혀 모르는 상태 — 각 구현 패턴은
+  (의사 코드/구조 예시 → 전제 → 트레이드오프 → 한계 → 반증 사례) + 로컬 실행 태그까지.
+  결론만 통보 금지. 5 teammate × 2 branch 동시 실행 + Phase 2 4관점 토론 + Phase 3 3시나리오 + Phase 4 통합.
+
+success_criteria_met:
+  - "5 teammate 모두 anchor ② 점검 결과 violation 0건 보고"
+  - "각 teammate 결론에 의사 코드/구조 예시 + LOCAL 태그 명시"
+  - "5개 영역 모두 단일 branch가 아닌 계층적 하이브리드로 수렴 (Phase 4 통합 명시)"
+  - "3개 구현 시나리오(Full-Defensive/Balanced/Rapid-Prototype) 정량 비교 완료"
+  - "Balanced 시나리오를 본 PRD scope의 default로 권장"
+  - "HITL 3대 절대(주문/손절/사이즈) 불변 명시"
+  - "Knight Capital 2012 + KIS idempotency 미지원 등 반증 사례 명시"
+
+success_criteria_partial:
+  - "Claude Code parallel tool use 실패율 5-15% (R02-LM-A4) 자체 측정 미실시"
+  - "`/fork-session` vs `EnterWorktree` 정확한 사양 차이 round-04 유지 (R01-WA-A6 #4)"
+  - "Agent Teams 24/7 production-readiness 시점 (EXPERIMENTAL 해제) 미확정"
+  - "Anthropic batch API 50% 할인의 EOD 백테스트 통합 검증 미실시 (round-02b 후보)"
+  - "Skill listing budget 정량 측정 (`/doctor`) 미실시"
+  - "FSM mid-flight migration 절차 round-04 유지"
+
+next_round_candidates:
+  - id: round-04
+    proposed_focus: "외부 연동 심층조사 (KIS·키움·이베스트·Alpaca·IBKR·KRX 라이선스·OpenAI/Gemini CLI 구독 연동)"
+  - id: round-05
+    proposed_focus: "법·세·규제 별도 리서치 (자본시장법·SEC·자동매매 등록·양도세·W-8BEN·변호사 자문 시점)"
+  - id: round-02b
+    proposed_focus: "Claude Code 미해소 사양 보충 + 한국어 금융 fine-tune (round-02 식별, round-03에서 추가 18 후보 누적)"
+  - id: round-06
+    proposed_focus: "이론 보충 (causal inference / bandit / adversarial / training cutoff leakage / false negative cost)"
+
+unresolved_count: 5
+  # R01-X-unverified-facts.md 의 #1, #2, #8, #9 + R02 미해소 (Max 한도·KIS OpenAPI+ 성숙도·Lean KRX·parallel tool use 5-15% 정량)
+user_input_needed_count: 12
+  # R01-X-assumptions-needed.md 유지 — round-03 도 직접 다루지 않음
+parking_lot_total_remaining: 70
+  # 5 teammate 보조 보고서 각각 파킹 로트 누적 (WS 12 + OC 15 + SH 17 + VQ 15 + SR 12 ≈ 71, 일부 중복 제거)
+saas_flag_blocked_count_new: 0
+  # round-02 누적 15건 외 신규 식별 없음. 기존 차단 정책 그대로 적용 확인.
+anchor_2_violations: 0
+
+notes: |
+  본 차수의 종합 결론(이전 턴 산출 'PRD 방향 조언' A/B/C + Phase 2/3/4 통합)은
+  `crosscut/R03-X-phase234-synthesis.md` 에 압축 보관. anchor ③ 정신 유지를 위해
+  결론을 단정 형식이 아닌 "선택지·근거·트레이드오프" 형식으로 기록.
+
+  round-03 적재 시 추가 작업:
+  - _meta/axes-taxonomy.md: round-03 매핑 + 신규 canonical 축 추가 (변경 이력 등재).
+  - INDEX.md: round-03 매트릭스 행 + teammate 표 (WS/OC/SH/VQ/SR) + 핵심 진입점 추가.
+  - INDEX.md: round-03 의 본 차수 정의(코딩·구현)와 INDEX 기존 "예정: 외부 연동" 표기 충돌
+    해결 — 사용자 슬래시 시퀀스 결정에 따라 round-03=코딩·구현, round-04=외부연동 으로 재정의.
+
+  raw 보고서 보존 원칙: verbatim (편집 금지, frontmatter만 추가). agent 메타 발언
+  ("Now I have enough...", "Let me draft..." 등)도 그대로 보존.
+---

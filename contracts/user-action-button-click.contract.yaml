@@ -1,0 +1,7 @@
+task_id: user-action-button-click
+br: 1
+verifications:
+  v0:
+    lint:
+    - kind: json
+      path_glob: .workflow/triggers/*.json

@@ -1,0 +1,36 @@
+task_id: order-router-us
+br: 5
+# F-3 execution layer. V0/V1/V2 verify the order-response JSON artifact.
+verifications:
+  v0:
+    lint:
+    - kind: json
+      path_glob: outputs/us-order-response-*.json
+  v1:
+    schema:
+      path: contracts/order-response.schema.json
+      target_path_glob: outputs/us-order-response-*.json
+  v2:
+    rules:
+    - field: status
+      op: in
+      value: [PENDING, ACCEPTED, PARTIAL, FILLED, REJECTED, CANCELLED]
+      target_path_glob: outputs/us-order-response-*.json
+    - field: fill_quantity
+      op: ge
+      value: 0
+      target_path_glob: outputs/us-order-response-*.json
+  v4:
+    judge:
+      sampling: 1.0
+      family_count: 3
+  v5:
+    hitl:
+      required: true
+      timeout_seconds: 600
+      channels:
+      - dashboard
+      - cc-permission
+      - telegram
+      - win11toast
+      - smtp

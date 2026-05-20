@@ -1,0 +1,25 @@
+task_id: fundamentals-fetch-us
+br: 1
+# F-1 data layer. Raw SEC EDGAR filings land under
+# .workflow/filings/sec-edgar/; verification targets the .metadata.json
+# provenance sidecar (carrying upsert counts) written by
+# FundamentalsFetcher.run.
+verifications:
+  v0:
+    lint:
+      - kind: json
+        path_glob: outputs/us-fundamentals-*.metadata.json
+  v1:
+    schema:
+      path: contracts/fetch-metadata.schema.json
+      target_path_glob: outputs/us-fundamentals-*.metadata.json
+  v2:
+    rules:
+      - field: row_count
+        op: gt
+        value: 0
+        target_path_glob: outputs/us-fundamentals-*.metadata.json
+      - field: source_used
+        op: ne
+        value: ""
+        target_path_glob: outputs/us-fundamentals-*.metadata.json

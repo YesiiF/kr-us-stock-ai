@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/fetch-metadata.schema.json",
+  "title": "Fetcher provenance metadata sidecar",
+  "description": "Schema for the *.metadata.json provenance sidecar emitted by engine.fetchers (EOD / macro / fundamentals). V1 verification target for the F-1 data-layer tasks.",
+  "type": "object",
+  "required": [
+    "fetcher",
+    "source_used",
+    "sources_tried",
+    "row_count",
+    "fetched_at",
+    "request_summary",
+    "failover_notes"
+  ],
+  "properties": {
+    "fetcher": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Fetcher identifier (e.g. kr-eod-fetcher)."
+    },
+    "source_used": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the source that produced the artifact."
+    },
+    "sources_tried": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Sources attempted, in preference order, ending with source_used."
+    },
+    "row_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of canonical rows collected."
+    },
+    "fetched_at": {
+      "type": "string",
+      "minLength": 1,
+      "description": "UTC ISO-8601 timestamp of the fetch."
+    },
+    "request_summary": {
+      "type": "object",
+      "description": "JSON-serializable summary of the originating fetch request."
+    },
+    "failover_notes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Human-readable notes for each source that was skipped."
+    },
+    "filings_inserted": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Fundamentals only: filings newly inserted this run."
+    },
+    "filings_ignored": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Fundamentals only: duplicate filings ignored this run."
+    },
+    "metric_rows": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Fundamentals only: metric rows inserted this run."
+    }
+  },
+  "additionalProperties": true
+}

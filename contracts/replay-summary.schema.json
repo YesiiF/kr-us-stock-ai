@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/replay-summary.schema.json",
+  "title": "Quarterly replay summary artifact",
+  "description": "Schema for outputs/replay-{quarter}/summary.yaml produced by engine.ops.replay_runner.ReplayRunner.",
+  "type": "object",
+  "required": ["quarter", "scenario_count", "all_pass", "demotion_recommended", "scenarios"],
+  "properties": {
+    "quarter": { "type": "string", "minLength": 1 },
+    "scenario_count": { "type": "integer", "minimum": 0 },
+    "all_pass": { "type": "boolean" },
+    "demotion_recommended": { "type": "boolean" },
+    "scenarios": { "type": "object" }
+  },
+  "additionalProperties": true
+}

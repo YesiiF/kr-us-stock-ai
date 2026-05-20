@@ -1,0 +1,269 @@
+# Step Registry — canonical mapping of step_id -> phase, agent, outputs, contract.
+# Mirrors prompt/workflow.md Phases 0-6 (26 tasks).
+# Loaded by engine.validate_step_outputs and engine.workflow_engine.
+
+steps:
+  # ============================== Phase 0: Dashboard-Trigger ==================
+  dashboard-start:
+    phase: 0-dashboard-trigger
+    agent: dashboard-runner
+    br: 1
+    outputs:
+      - path_glob: ".workflow/state.yaml"
+        required: true
+    verification_contract: contracts/dashboard-start.contract.yaml
+
+  user-action-button-click:
+    phase: 0-dashboard-trigger
+    agent: dashboard-runner
+    br: 1
+    outputs:
+      - path_glob: ".workflow/triggers/*.json"
+        required: true
+    verification_contract: contracts/user-action-button-click.contract.yaml
+
+  daemon-trigger-watcher:
+    phase: 0-dashboard-trigger
+    agent: agentic-orchestrator
+    br: 2
+    outputs:
+      - path_glob: ".workflow/journal/*.jsonl"
+        required: true
+    verification_contract: contracts/daemon-trigger-watcher.contract.yaml
+
+  # ============================== Phase 1: Research ===========================
+  data-fetch-kr-eod:
+    phase: 1-research
+    agent: kr-data-fetcher
+    br: 1
+    outputs:
+      - path_glob: "outputs/kr-eod-*.parquet"
+        required: true
+    verification_contract: contracts/data-fetch-kr-eod.contract.yaml
+
+  data-fetch-us-eod:
+    phase: 1-research
+    agent: us-data-fetcher
+    br: 1
+    outputs:
+      - path_glob: "outputs/us-eod-*.parquet"
+        required: true
+    verification_contract: contracts/data-fetch-us-eod.contract.yaml
+
+  fundamentals-fetch-kr:
+    phase: 1-research
+    agent: kr-fundamentals-fetcher
+    br: 1
+    outputs:
+      - path_glob: ".workflow/filings/dart/**/*"
+        required: true
+    verification_contract: contracts/fundamentals-fetch-kr.contract.yaml
+
+  fundamentals-fetch-us:
+    phase: 1-research
+    agent: us-fundamentals-fetcher
+    br: 1
+    outputs:
+      - path_glob: ".workflow/filings/sec-edgar/**/*"
+        required: true
+    verification_contract: contracts/fundamentals-fetch-us.contract.yaml
+
+  macro-fetch:
+    phase: 1-research
+    agent: macro-fetcher
+    br: 1
+    outputs:
+      - path_glob: "outputs/macro-*.parquet"
+        required: true
+    verification_contract: contracts/macro-fetch.contract.yaml
+
+  # ============================== Phase 2: Planning ===========================
+  thesis-synthesizer:
+    phase: 2-planning
+    agent: thesis-synthesizer
+    br: 2
+    outputs:
+      - path_glob: "outputs/thesis-*.yaml"
+        required: true
+    verification_contract: contracts/thesis-synthesizer.contract.yaml
+
+  risk-sizer:
+    phase: 2-planning
+    agent: risk-sizer
+    br: 3
+    outputs:
+      - path_glob: "outputs/orders-*.yaml"
+        required: true
+    verification_contract: contracts/risk-sizer.contract.yaml
+
+  regime-classifier:
+    phase: 2-planning
+    agent: regime-classifier
+    br: 1
+    outputs:
+      - path_glob: "outputs/regime-*.yaml"
+        required: true
+    verification_contract: contracts/regime-classifier.contract.yaml
+
+  # ============================== Phase 3: Implementation =====================
+  order-router-kr:
+    phase: 3-implementation
+    agent: kr-order-router
+    br: 5
+    outputs:
+      - path_glob: "outputs/kr-order-response-*.json"
+        required: true
+      - path_glob: ".workflow/journal/*.jsonl"
+        required: true
+      - path_glob: ".workflow/dedup.sqlite"
+        required: true
+    verification_contract: contracts/order-router-kr.contract.yaml
+
+  order-router-us:
+    phase: 3-implementation
+    agent: us-order-router
+    br: 5
+    outputs:
+      - path_glob: "outputs/us-order-response-*.json"
+        required: true
+    verification_contract: contracts/order-router-us.contract.yaml
+
+  bracket-simulator-kr:
+    phase: 3-implementation
+    agent: kr-bracket-simulator
+    br: 4
+    outputs:
+      - path_glob: "outputs/kr-bracket-*.yaml"
+        required: true
+    verification_contract: contracts/bracket-simulator-kr.contract.yaml
+
+  hitl-multichannel-resolver:
+    phase: 3-implementation
+    agent: agentic-orchestrator
+    br: 5
+    outputs:
+      - path_glob: ".workflow/hitl/{approved,rejected}/*.json"
+        required: false
+    verification_contract: contracts/hitl-multichannel-resolver.contract.yaml
+
+  # ============================== Phase 4: Post-Trade =========================
+  journal-committer:
+    phase: 4-post-trade
+    agent: journal-committer
+    br: 1
+    outputs:
+      - path_glob: ".workflow/journal/*.jsonl"
+        required: true
+      - path_glob: ".workflow/metrics.sqlite"
+        required: true
+    verification_contract: contracts/journal-committer.contract.yaml
+
+  cost-tracker:
+    phase: 4-post-trade
+    agent: cost-tracker
+    br: 1
+    outputs:
+      - path_glob: "outputs/cost-*.yaml"
+        required: true
+    verification_contract: contracts/cost-tracker.contract.yaml
+
+  nightly-html-dashboard:
+    phase: 4-post-trade
+    agent: dashboard-html-generator
+    br: 1
+    outputs:
+      - path_glob: "outputs/dashboard-*.html"
+        required: true
+    verification_contract: contracts/nightly-html-dashboard.contract.yaml
+
+  metric-update-realtime:
+    phase: 4-post-trade
+    agent: metric-updater
+    br: 1
+    outputs:
+      - path_glob: ".workflow/metrics.sqlite"
+        required: true
+    verification_contract: contracts/metric-update-realtime.contract.yaml
+
+  # ============================== Phase 5: Monitoring (continuous) ============
+  kill-switch-monitor:
+    phase: 5-monitoring
+    agent: kill-switch-monitor
+    br: 5
+    outputs:
+      - path_glob: ".workflow/journal/*.jsonl"
+        required: true
+    verification_contract: contracts/kill-switch-monitor.contract.yaml
+
+  circuit-breaker-monitor:
+    phase: 5-monitoring
+    agent: kill-switch-monitor
+    br: 4
+    outputs:
+      - path_glob: ".workflow/journal/*.jsonl"
+        required: true
+    verification_contract: contracts/circuit-breaker-monitor.contract.yaml
+
+  hitl-timeout-monitor:
+    phase: 5-monitoring
+    agent: agentic-orchestrator
+    br: 3
+    outputs:
+      - path_glob: ".workflow/hitl/**/*"
+        required: false
+    verification_contract: contracts/hitl-timeout-monitor.contract.yaml
+
+  secret-expiry-monitor:
+    phase: 5-monitoring
+    agent: secret-rotator
+    br: 2
+    outputs:
+      - path_glob: ".workflow/journal/*.jsonl"
+        required: true
+    verification_contract: contracts/secret-expiry-monitor.contract.yaml
+
+  health-heartbeat:
+    phase: 5-monitoring
+    agent: agentic-orchestrator
+    br: 1
+    outputs:
+      - path_glob: ".workflow/journal/*.jsonl"
+        required: true
+    verification_contract: contracts/health-heartbeat.contract.yaml
+
+  # ============================== Phase 6: Maintenance ========================
+  replay-quarterly:
+    phase: 6-maintenance
+    agent: replay-runner
+    br: 1
+    outputs:
+      - path_glob: "outputs/replay-*/summary.yaml"
+        required: true
+    verification_contract: contracts/replay-quarterly.contract.yaml
+
+  secret-rotate-quarterly:
+    phase: 6-maintenance
+    agent: secret-rotator
+    br: 3
+    outputs:
+      - path_glob: ".workflow/journal/*.jsonl"
+        required: true
+    verification_contract: contracts/secret-rotate-quarterly.contract.yaml
+
+  dr-mock-drill:
+    phase: 6-maintenance
+    agent: dr-mock-drill-runner
+    br: 1
+    outputs:
+      - path_glob: "outputs/dr-drill-*.yaml"
+        required: true
+    verification_contract: contracts/dr-mock-drill.contract.yaml
+
+  phase-promotion-gate:
+    phase: 6-maintenance
+    agent: promotion-gate-checker
+    br: 1
+    outputs:
+      - path_glob: "outputs/promotion-*.yaml"
+        required: true
+    verification_contract: contracts/phase-promotion-gate.contract.yaml

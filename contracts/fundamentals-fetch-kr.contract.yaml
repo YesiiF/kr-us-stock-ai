@@ -1,0 +1,24 @@
+task_id: fundamentals-fetch-kr
+br: 1
+# F-1 data layer. Raw DART filings land under .workflow/filings/dart/;
+# verification targets the .metadata.json provenance sidecar (carrying
+# upsert counts) written by FundamentalsFetcher.run.
+verifications:
+  v0:
+    lint:
+      - kind: json
+        path_glob: outputs/kr-fundamentals-*.metadata.json
+  v1:
+    schema:
+      path: contracts/fetch-metadata.schema.json
+      target_path_glob: outputs/kr-fundamentals-*.metadata.json
+  v2:
+    rules:
+      - field: row_count
+        op: gt
+        value: 0
+        target_path_glob: outputs/kr-fundamentals-*.metadata.json
+      - field: source_used
+        op: ne
+        value: ""
+        target_path_glob: outputs/kr-fundamentals-*.metadata.json

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/orders.schema.json",
+  "title": "Sized order artifact",
+  "description": "Schema for outputs/orders-{market}-{date}.yaml produced by engine.analysis.sizing.RiskSizer. Every order is HITL-pending.",
+  "type": "object",
+  "required": [
+    "date",
+    "market",
+    "capital",
+    "sizing_method",
+    "order_count",
+    "total_risk_pct",
+    "hitl_required",
+    "orders",
+    "dropped"
+  ],
+  "properties": {
+    "date": { "type": "string", "minLength": 8 },
+    "market": { "type": "string", "minLength": 1 },
+    "capital": { "type": "number", "exclusiveMinimum": 0 },
+    "sizing_method": {
+      "type": "string",
+      "enum": ["fixed_fractional", "kelly", "vol_target"]
+    },
+    "order_count": { "type": "integer", "minimum": 0 },
+    "total_risk_pct": { "type": "number", "minimum": 0 },
+    "daily_loss_cap_pct": { "type": "number" },
+    "hitl_required": { "type": "boolean", "const": true },
+    "orders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ticker",
+          "side",
+          "quantity",
+          "limit_price",
+          "stop_loss_price",
+          "take_profit_price",
+          "hitl_required"
+        ],
+        "properties": {
+          "ticker": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "side": { "type": "string", "enum": ["BUY"] },
+          "quantity": { "type": "integer", "minimum": 1 },
+          "limit_price": { "type": "number", "exclusiveMinimum": 0 },
+          "stop_loss_price": { "type": "number", "minimum": 0 },
+          "take_profit_price": { "type": "number", "exclusiveMinimum": 0 },
+          "estimated_pnl_impact": { "type": "number" },
+          "daily_loss_remaining_after": { "type": "number" },
+          "position_value": { "type": "number", "minimum": 0 },
+          "br": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "hitl_required": { "type": "boolean", "const": true },
+          "notes": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "dropped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ticker", "reason"],
+        "properties": {
+          "ticker": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

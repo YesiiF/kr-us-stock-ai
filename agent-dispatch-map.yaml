@@ -1,0 +1,153 @@
+# Agent Dispatch Map — step_id -> subagent + fallbacks + skills + tools.
+# Loaded by engine.workflow_engine.WorkflowEngine.get_dispatch.
+
+dispatch:
+  # ----- Phase 0: Dashboard-Trigger -----------------------------------------
+  dashboard-start:
+    agent: agentic-orchestrator
+    skills: [sot-writer]
+    tools: [Read, Write, Bash]
+
+  user-action-button-click:
+    agent: agentic-orchestrator
+    skills: [sot-writer]
+    tools: [Read, Write]
+
+  daemon-trigger-watcher:
+    agent: agentic-orchestrator
+    skills: [sot-writer, journal-committer]
+    tools: [Read, Write, Bash]
+
+  # ----- Phase 1: Research --------------------------------------------------
+  data-fetch-kr-eod:
+    agent: kr-data-fetcher
+    fallback_agents: []
+    skills: [kr-fundamentals-fetcher, kr-macro-fetcher]
+    tools: [Bash, Read, Write, Glob]
+
+  data-fetch-us-eod:
+    agent: us-data-fetcher
+    skills: [us-fundamentals-fetcher, us-macro-fetcher]
+    tools: [Bash, Read, Write, Glob]
+
+  fundamentals-fetch-kr:
+    agent: kr-fundamentals-fetcher
+    skills: [kr-fundamentals-fetcher]
+    tools: [Bash, Read, Write]
+
+  fundamentals-fetch-us:
+    agent: us-fundamentals-fetcher
+    skills: [us-fundamentals-fetcher]
+    tools: [Bash, Read, Write]
+
+  macro-fetch:
+    agent: macro-fetcher
+    skills: [kr-macro-fetcher, us-macro-fetcher]
+    tools: [Bash, Read, Write]
+
+  # ----- Phase 2: Planning --------------------------------------------------
+  thesis-synthesizer:
+    agent: thesis-synthesizer
+    fallback_agents: ["@reviewer"]
+    skills: [multi-judge, regime-classifier]
+    tools: [Read, Write, Grep]
+
+  risk-sizer:
+    agent: risk-sizer
+    skills: [position-sizer]
+    tools: [Read, Write]
+
+  regime-classifier:
+    agent: regime-classifier
+    skills: [regime-classifier]
+    tools: [Read, Write]
+
+  # ----- Phase 3: Implementation (HITL absolutes) ---------------------------
+  order-router-kr:
+    agent: kr-order-router
+    fallback_agents: []
+    skills: [kis-dedup-checker, kr-order-router, kr-bracket-simulator]
+    tools: [Read, Write]
+
+  order-router-us:
+    agent: us-order-router
+    skills: [kis-dedup-checker, us-order-router]
+    tools: [Read, Write]
+
+  bracket-simulator-kr:
+    agent: kr-bracket-simulator
+    skills: [kr-bracket-simulator, kis-dedup-checker]
+    tools: [Read, Write]
+
+  hitl-multichannel-resolver:
+    agent: agentic-orchestrator
+    skills: [sot-writer, journal-committer]
+    tools: [Read, Write]
+
+  # ----- Phase 4: Post-Trade ------------------------------------------------
+  journal-committer:
+    agent: journal-committer
+    skills: [journal-committer, sot-writer]
+    tools: [Read, Write]
+
+  cost-tracker:
+    agent: cost-tracker
+    skills: [cost-tracker]
+    tools: [Read, Write]
+
+  nightly-html-dashboard:
+    agent: dashboard-html-generator
+    skills: [cost-tracker]
+    tools: [Read, Write, Bash]
+
+  metric-update-realtime:
+    agent: metric-updater
+    skills: [journal-committer]
+    tools: [Read, Write]
+
+  # ----- Phase 5: Monitoring ------------------------------------------------
+  kill-switch-monitor:
+    agent: kill-switch-monitor
+    skills: [kill-switch-trigger]
+    tools: [Read, Write]
+
+  circuit-breaker-monitor:
+    agent: kill-switch-monitor
+    skills: [kill-switch-trigger]
+    tools: [Read, Write]
+
+  hitl-timeout-monitor:
+    agent: agentic-orchestrator
+    skills: [sot-writer]
+    tools: [Read, Write]
+
+  secret-expiry-monitor:
+    agent: secret-rotator
+    skills: [secret-scanner]
+    tools: [Read, Write, Bash]
+
+  health-heartbeat:
+    agent: agentic-orchestrator
+    skills: [journal-committer]
+    tools: [Bash, Read, Write]
+
+  # ----- Phase 6: Maintenance -----------------------------------------------
+  replay-quarterly:
+    agent: replay-runner
+    skills: [replay-runner, multi-judge]
+    tools: [Bash, Read, Write]
+
+  secret-rotate-quarterly:
+    agent: secret-rotator
+    skills: [secret-scanner, sot-writer]
+    tools: [Read, Write, Bash]
+
+  dr-mock-drill:
+    agent: dr-mock-drill-runner
+    skills: [dr-mock-drill-runner, sot-writer]
+    tools: [Bash, Read, Write]
+
+  phase-promotion-gate:
+    agent: promotion-gate-checker
+    skills: [replay-runner]
+    tools: [Read, Write]

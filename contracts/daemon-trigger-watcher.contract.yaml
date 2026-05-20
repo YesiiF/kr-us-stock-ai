@@ -1,0 +1,7 @@
+task_id: daemon-trigger-watcher
+br: 2
+verifications:
+  v0:
+    lint:
+    - kind: jsonl
+      path_glob: .workflow/journal/*.jsonl

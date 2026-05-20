@@ -1,0 +1,22 @@
+task_id: dr-mock-drill
+br: 1
+# F-4 ops layer. V0/V1/V2 verify the DR drill YAML.
+verifications:
+  v0:
+    lint:
+    - kind: yaml
+      path_glob: outputs/dr-drill-*.yaml
+  v1:
+    schema:
+      path: contracts/dr-drill.schema.json
+      target_path_glob: outputs/dr-drill-*.yaml
+  v2:
+    rules:
+    - field: actual_rto_seconds
+      op: ge
+      value: 0
+      target_path_glob: outputs/dr-drill-*.yaml
+    - field: actual_rpo_seconds
+      op: ge
+      value: 0
+      target_path_glob: outputs/dr-drill-*.yaml

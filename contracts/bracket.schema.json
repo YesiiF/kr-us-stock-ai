@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/bracket.schema.json",
+  "title": "Bracket simulation artifact",
+  "description": "Schema for outputs/kr-bracket-{main_order_id}.yaml produced by engine.execution.bracket.BracketSimulator.",
+  "type": "object",
+  "required": ["main_order_id", "state", "exit_reason", "alert"],
+  "properties": {
+    "main_order_id": { "type": "string" },
+    "tp_order_id": { "type": ["string", "null"] },
+    "sl_order_id": { "type": ["string", "null"] },
+    "state": {
+      "type": "string",
+      "enum": [
+        "IDLE",
+        "MAIN_PLACED",
+        "MAIN_FILLED",
+        "MAIN_REJECTED",
+        "BRACKETS_PLACED",
+        "ONE_FILLED",
+        "CLOSED",
+        "BOTH_CANCELLED"
+      ]
+    },
+    "exit_price": { "type": ["number", "null"] },
+    "exit_reason": {
+      "type": "string",
+      "enum": ["", "TP", "SL", "EOD_CANCEL", "MANUAL"]
+    },
+    "alert": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

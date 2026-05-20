@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/regime.schema.json",
+  "title": "Regime classification artifact",
+  "description": "Schema for outputs/regime-{date}.yaml produced by engine.analysis.regime.RegimeClassifier.",
+  "type": "object",
+  "required": ["date", "global_regime", "confidence", "notes", "markets"],
+  "properties": {
+    "date": { "type": "string", "minLength": 8 },
+    "global_regime": {
+      "type": "string",
+      "enum": ["risk-on", "risk-off", "transitional"]
+    },
+    "vix_level": { "type": ["number", "null"], "minimum": 0 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "notes": { "type": "string" },
+    "markets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["regime", "confidence", "trend", "volatility"],
+        "properties": {
+          "regime": {
+            "type": "string",
+            "enum": ["bull-trend", "bear-trend", "range", "crisis", "uncertain"]
+          },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "trend": { "type": "string" },
+          "volatility": { "type": "string" },
+          "regime_shift": { "type": "boolean" },
+          "anomaly_score": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
